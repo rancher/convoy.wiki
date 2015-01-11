@@ -4,7 +4,7 @@ Nowadays docker has been widely used, but there is still a missing part of docke
 
 There are several functions we want to have with volume manager:
 1. Create volume. docker automatic created volume should be under management.
-2. Ability to mount volume to a certain location, in order to be inspect by user or used by docker with -v.
+2. Ability to mount volume to a certain location, in order to be inspected by user or used by docker with -v.
 3. Take volume snapshot. Snapshot would be incremental.
 4. Restore volume snapshot to volume.
 5. Backup volume snapshot to an secondary storage. The backup would be incremental snapshot rather than whole volume.
@@ -13,23 +13,23 @@ The way we choose to approach for these features should be:
 1. Efficient. Thin-provision would be used. Take snapshot should be extremely quick. Also the storage should incur minimal overhead.
 2. Reliable. Ensure crash-consistent data is available.
 
-In the case there are snapshots removed by user, the GC process should able to pick up the unused segment and recycle them.
+So the way we choose is to organize data in segments, say e.g. 2MB. Each segment would have a reference count. Whenever one snapshot was deleted, all we would do is decrease the reference count of the segments it referred to, then we would check ref_count of all the segments this snapshot was referring, and remove the segments with ref_count=0.
 
 # API
 
 ### volume create
 
-This command would create a new volume under management. It would be the same the function called implicitly when docker asked for a new volume created.
+This command would create a new volume under management. It would be the same backend function called implicitly when docker asked for a new volume created.
 
 Parameter:
-size - long: volume size, can be postfix by "G"/"M"/"K"
+size - long: Optional. Volume size, can be postfix by "G"/"M"/"K"
 
 Return:
-Volume ID. Would be represent in a UUID.
+Volume ID - Would be represent in a UUID.
 
 ### volume destroy
 
-This command would permanently destroy a unattached volume. Volume must be umount, or container must be stopped before executing this.
+This command would permanently destroy a volume. Volume must not be mounted, or used by any running container at the time.
 
 Parameter:
 Volume ID - string: UUID for volume to be destroyed.
@@ -40,7 +40,9 @@ Would return failure for mounted or in-used volume.
 
 ### volume resize
 
-This command would resize volume to a bigger value. Notice only bigger than original value is accepted. You cannot shrink down volume. And in fact this command would only increase the size upper limit of the volume.
+This command would resize volume to a bigger value. Notice only bigger than original value is accepted. You cannot shrink down volume. 
+
+In fact this command would only increase the size upper limit of the volume.
 
 Parameter:
 Volume ID - UUID of volume
@@ -74,6 +76,8 @@ Success or not.
 
 This command would take a snapshot for the specified volume.
 
+This snapshot would be a delta data compared to most recently taken snapshot of the same volume.
+
 Parameter:
 Volume ID - UUID of volume
 
@@ -98,7 +102,9 @@ This command would backup the snapshots for certain volume.
 
 Parameter:
 Volume ID - UUID of volume
-Location - specific parameters to describe the location to be backup to
+Location type - directory or S3.
+Directory - only necessary when location is directory. Would refer to a local directory(can be NFS mounted).
+S3: Bucket name, authorization key, expiration - S3 related parameters.
 
 Return:
 Success or not.
