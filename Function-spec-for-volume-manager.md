@@ -1,6 +1,6 @@
 # Overview
 
-Nowadays docker has been widely used, but there is still a part missing from docker - there is no way to take volume snapshot from docker.  There are plenty of workaround/hack floating around, but there is no reliable and consistent way to do it. And mostly of these workaround are deal with the problem using scripts, and there is no automatic way to backup the snapshot and restore also. Here we want to provide a general solution to the problem, by introducing volume manager for docker.
+Nowadays docker has been widely used, but there is still a part missing from docker - there is no way to take volume snapshot. There are plenty of workaround/hack floating around, but there is no reliable and consistent way to do it. And mostly of these workaround are deal with the problem using scripts, and there is no automatic way to backup the snapshot and restore also. Here we want to provide a general solution to the problem, by introducing volume manager for docker.
 
 There are several functions we want to have with volume manager:  
 1. Create volume. docker automatic created volume should be under management.  
