@@ -128,7 +128,7 @@ Parameter:
 Return:
 >Success or not.
 
-### Use case example
+### Use case examples
 Notice the exact parameter here may be different from final version
 
 #### Use case 1 - create volume, attach using UUID
