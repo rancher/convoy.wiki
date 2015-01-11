@@ -22,21 +22,20 @@ So the way we choose is to organize data in segments, say e.g. 2MB. Each segment
 This command would create a new volume under management. It would be the same backend function called implicitly when docker asked for a new volume created.
 
 Parameter:
-size - long: Optional. Volume size, can be postfix by "G"/"M"/"K"
+>size - long: Optional. Volume size, can be postfix by "G"/"M"/"K"
 
 Return:
-Volume ID - Would be represent in a UUID.
+>Volume ID - Would be represent in a UUID.
 
 ### volume destroy
 
 This command would permanently destroy a volume. Volume must not be mounted, or used by any running container at the time.
 
 Parameter:
-Volume ID - string: UUID for volume to be destroyed.
+>Volume ID - string: UUID for volume to be destroyed.
 
 Return:
-Success or not.
-Would return failure for mounted or in-used volume.
+>Success or not. Would return failure for mounted or in-used volume.
 
 ### volume resize
 
@@ -45,32 +44,34 @@ This command would resize volume to a bigger value. Notice only bigger than orig
 In fact this command would only increase the size upper limit of the volume.
 
 Parameter:
-Volume ID - UUID of volume
-size - long: volume size, can be postfix by "G"/"M"/"K"
+>Volume ID - UUID of volume
+
+>Size - long: volume size, can be postfix by "G"/"M"/"K"
 
 Return:
-Success or not.
+>Success or not.
 
 ### volume mount
 
 This command would mount the specified volume to the specified filesystem location.
 
 Parameter:
-Volume ID - UUID of volume
-Mount point - Filesystem location to be mounted.
+>Volume ID - UUID of volume
+
+>Mount point - Filesystem location to be mounted.
 
 Return:
-Success or not.
+>Success or not.
 
 ### volume umount
 
 This command would umount the volume from filesystem.
 
 Parameter:
-Volume ID - UUID of volume
+>Volume ID - UUID of volume
 
 Return:
-Success or not.
+>Success or not.
 
 ### volume snapshot-take
 
@@ -79,10 +80,10 @@ This command would take a snapshot for the specified volume.
 This snapshot would be a delta data compared to most recently taken snapshot of the same volume.
 
 Parameter:
-Volume ID - UUID of volume
+>Volume ID - UUID of volume
 
 Return:
-If success, then return:
+>If success, then return:
 Snapshot ID - UUID of the newly created snapshot
 
 ### volume snapshot-delete
@@ -90,33 +91,39 @@ Snapshot ID - UUID of the newly created snapshot
 This command would remove a snapshot for the volume.
 
 Parameter:
-Volume ID - UUID of volume
-Snapshot ID - UUID of the newly created snapshot
+>Volume ID - UUID of volume
+
+>Snapshot ID - UUID of the newly created snapshot
 
 Return:
-Success or not.
+>Success or not.
 
 ### volume backup
 
 This command would backup the snapshots for certain volume.
 
 Parameter:
-Volume ID - UUID of volume
-Location type - directory or S3.
-Directory - only necessary when location is directory. Would refer to a local directory(can be NFS mounted).
-S3: Bucket name, authorization key, expiration - S3 related parameters.
+>Volume ID - UUID of volume
+
+>Location type - directory or S3.
+
+>Directory - only necessary when location is directory. Would refer to a local directory(can be NFS mounted).
+
+>S3: Bucket name, authorization key, expiration - Only necessary when location is S3.
 
 Return:
-Success or not.
+>Success or not.
 
 ### volume restore 
 
 This command would restore the snapshots for certain volume.
 
 Parameter:
-Volume ID - UUID of volume
-Snapshot ID - UUID of snapshot you want to restore from
-Location - The location(local directory or S3) of snapshot.
+>Volume ID - UUID of volume
+
+>Snapshot ID - UUID of snapshot you want to restore from
+
+>Location - The location(local directory or S3) of snapshot.
 
 Return:
-Success or not.
+>Success or not.
