@@ -116,14 +116,15 @@ Return:
 
 ### volume restore 
 
-This command would restore the snapshots for certain volume.
+This command would restore the snapshots for certain volume. It's also possible to generate a new volume based of the snapshot(instead of overwrite old volume).
 
 The restore process would copy snapshot to be restore to the "internal" directory before restore it, which would apply to both local and remote snapshot location.
 
 Parameter:
->Volume ID - UUID of volume  
+>Volume ID - UUID of volume snapshot based  
 >Snapshot ID - UUID of snapshot you want to restore from  
->Location - The location(local directory or S3) of snapshot.
+>Location - The location(local directory or S3) of snapshot.  
+>New volume or not - Boolean. If set, would generate a new volume instead of overwriting the old one.
 
 Return:
 >Success or not.
@@ -163,9 +164,9 @@ $ docker stop <container>
 ...
 $ docker volume umount --volume FD00F374-5B7F-4843-993C-35D238D9CC60
 Successfully umount volume FD00F374-5B7F-4843-993C-35D238D9CC60
-$ docker volume restore --snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2 --volume FD00F374-5B7F-4843-993C-35D238D9CC60 -l /mnt/backup/vol1
-Successfully restore snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2 of volume FD00F374-5B7F-4843-993C-35D238D9CC60
-$ docker run -v FD00F374-5B7F-4843-993C-35D238D9CC60:/opt ubuntu /bin/bash
+$ docker volume restore --snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2 --volume FD00F374-5B7F-4843-993C-35D238D9CC60 -l /mnt/backup/vol1 --new
+Successfully restore snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2 of volume FD00F374-5B7F-4843-993C-35D238D9CC60, generated new volume 1C914962-BEBF-474D-B07D-BE05B7300919 as result
+$ docker run -v 1C914962-BEBF-474D-B07D-BE05B7300919:/opt ubuntu /bin/bash
 ...
 ```
     
