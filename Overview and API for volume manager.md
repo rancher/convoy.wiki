@@ -83,6 +83,8 @@ This command would take a snapshot for the specified volume.
 
 This snapshot would be a delta data compared to most recently taken snapshot of the same volume.
 
+All the snapshots taken for this volume(and segments they used) would be tracked as metadata file in the internal directory.
+
 Parameter:
 >Volume ID - UUID of volume
 
@@ -92,7 +94,7 @@ Snapshot ID - UUID of the newly created snapshot
 
 ### volume snapshot-delete
 
-This command would remove a snapshot. This would only apply to local snapshots.
+This command would remove a snapshot. This can only apply to local snapshots.
 
 Parameter: 
 >Snapshot ID - UUID of the newly created snapshot
@@ -102,7 +104,7 @@ Return:
 
 ### volume snapshot-backup
 
-This command would backup a certain snapshot.
+This command would backup a certain snapshot to remote location.
 
 Parameter:
 >Snapshot ID - UUID of snapshot  
@@ -116,8 +118,6 @@ Return:
 ### volume snapshot-restore 
 
 This command would restore a certain snapshot to a volume. 
-
-The restore process would copy snapshot to be restore to the "internal" directory before restore it, which would apply to both local and remote snapshot location.
 
 Parameter: 
 >Snapshot ID - UUID of snapshot you want to restore from  
