@@ -25,6 +25,8 @@ The "restore" action can either restore from internal snapshot or remote backed 
 
 This command would create a new volume under management. It would be the same backend function called implicitly when docker asked for a new volume created.
 
+When command is called, docker would create a volume, under a internal directory. The volume would be created/copied from a original template, then resize to the desired size, formatted to ext4, and provide UUID for "docker run" to attach to container.
+
 Parameter:
 >size - long: Optional. Volume size, can be postfix by "G"/"M"/"K"
 
