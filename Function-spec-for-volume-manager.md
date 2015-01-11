@@ -92,21 +92,20 @@ Snapshot ID - UUID of the newly created snapshot
 
 ### volume snapshot-delete
 
-This command would remove a snapshot for the volume. This would only apply to local snapshots.
+This command would remove a snapshot. This would only apply to local snapshots.
 
-Parameter:
->Volume ID - UUID of volume  
+Parameter: 
 >Snapshot ID - UUID of the newly created snapshot
 
 Return:
 >Success or not.
 
-### volume backup
+### volume snapshot-backup
 
-This command would backup the snapshots for certain volume.
+This command would backup a certain snapshot.
 
 Parameter:
->Volume ID - UUID of volume  
+>Snapshot ID - UUID of snapshot  
 >Location type - directory or S3.  
 >Directory - only necessary when location is directory. Would refer to a local directory(can be NFS mounted).  
 >S3: Bucket name, authorization key, expiration - Only necessary when location is S3.
@@ -114,14 +113,13 @@ Parameter:
 Return:
 >Success or not.
 
-### volume restore 
+### volume snapshot-restore 
 
-This command would restore the snapshots for certain volume. It's also possible to generate a new volume based of the snapshot(instead of overwrite old volume).
+This command would restore a certain snapshot to a volume. 
 
 The restore process would copy snapshot to be restore to the "internal" directory before restore it, which would apply to both local and remote snapshot location.
 
-Parameter:
->Volume ID - UUID of volume snapshot based  
+Parameter: 
 >Snapshot ID - UUID of snapshot you want to restore from  
 >Location - The location(local directory or S3) of snapshot.  
 >New volume or not - Boolean. If set, would generate a new volume instead of overwriting the old one.
@@ -152,20 +150,16 @@ $ docker run -v /var/run/product/vol1:/opt ubuntu /bin/bash
 ```
 $ docker volume snapshot-take --volume FD00F374-5B7F-4843-993C-35D238D9CC60
 Successfully take snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2 for volume FD00F374-5B7F-4843-993C-35D238D9CC60
-$ docker volume backup --snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2 --volume FD00F374-5B7F-4843-993C-35D238D9CC60 -l /mnt/backup/vol1/
-Successfully backup the snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2 for volume FD00F374-5B7F-4843-993C-35D238D9CC60 to /mnt/backup/vol1/
+$ docker volume backup --snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2 -l /mnt/backup/vol1/
+Successfully backup the snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2 to /mnt/backup/vol1/
 ```
 
 #### Use case 4 - restore a backup of volume
 ```
-$ docker volume restore --snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2 --volume FD00F374-5B7F-4843-993C-35D238D9CC60 -l /mnt/backup/vol1
-Sorry, the volume FD00F374-5B7F-4843-993C-35D238D9CC60 is in use. Please umount/stop container and try again.
-$ docker stop <container>
-...
 $ docker volume umount --volume FD00F374-5B7F-4843-993C-35D238D9CC60
 Successfully umount volume FD00F374-5B7F-4843-993C-35D238D9CC60
-$ docker volume restore --snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2 --volume FD00F374-5B7F-4843-993C-35D238D9CC60 -l /mnt/backup/vol1 --new
-Successfully restore snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2 of volume FD00F374-5B7F-4843-993C-35D238D9CC60, generated new volume 1C914962-BEBF-474D-B07D-BE05B7300919 as result
+$ docker volume restore --snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2 -l /mnt/backup/vol1 --new
+Successfully restore snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2, generated new volume 1C914962-BEBF-474D-B07D-BE05B7300919 as result
 $ docker run -v 1C914962-BEBF-474D-B07D-BE05B7300919:/opt ubuntu /bin/bash
 ...
 ```
