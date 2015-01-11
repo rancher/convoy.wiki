@@ -113,14 +113,10 @@ Success or not.
 
 This command would restore the snapshots for certain volume.
 
-You can choose restore from a remote copy(as you "backup" to), or a local snapshot copy.
-(I am thinking about finding the remote snapshot copy automatically)
-
 Parameter:
 Volume ID - UUID of volume
 Snapshot ID - UUID of snapshot you want to restore from
+Location - The location(local directory or S3) of snapshot.
 
 Return:
 Success or not.
-
-Notice once you restore to a early version of snapshot, all the snapshot taken later would be based on that version, and previous snapshot may be leftover.
