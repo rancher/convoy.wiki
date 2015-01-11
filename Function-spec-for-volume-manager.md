@@ -15,7 +15,7 @@ The way we choose to approach for these features should be:
 
 So the way we choose is to organize data in segments, say e.g. 2MB. Each segment would have a reference count. Whenever one snapshot was deleted, all we would do is decrease the reference count of the segments it referred to, then we would check ref_count of all the segments this snapshot was referring, and remove the segments with ref_count=0.
 
-Before "backup" and "restore" involved, every snapshot taken would be stored in a internal directory(unseen to user). The only way for user to get access of the snapshot data is "backup" it to somewhere else. The "backup" process wouldn't clean up internal snapshots automatically. We may provide some mechanism to do it in the future(as a parameter of "volume snapshot-delete"), just in case user branched out and only want to keep the most recent copy.
+Before "backup" and "restore" involved, every snapshot taken would be stored in a internal directory(hide from user). The only way for user to get access of the snapshot data is "backup" it to somewhere else. The "backup" process wouldn't clean up internal snapshots automatically. We may provide some mechanism to do it in the future(as a parameter of "volume snapshot-delete"), just in case user branched out and only want to keep the most recent copy.
 
 The "restore" action can either restore from internal snapshot or remote backed up ones. If it's the remote one, the snapshot would be copied to internal repo and restore from there. This may result in snapshot fork, and mgr won't solve it automatically. "volume snapshot-delete" would be needed to deal with it.
 
