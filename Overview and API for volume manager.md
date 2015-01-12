@@ -13,11 +13,27 @@ The way we choose to approach for these features should be:
 1. Efficient. Thin-provision would be used. Take snapshot should be extremely quick. Also the storage should incur minimal overhead.  
 2. Reliable. Ensure crash-consistent data is available.  
 
-So the way we choose is to organize data in segments, say e.g. 2MB. We would store the reference of each segment in the metadata file of snapshot. Whenever one snapshot was deleted, we would execute GC, recheck all the reference of segments, and clean up any segment which is not used anymore.
+So the way we choose is to organize data in segments, say e.g. 2MB. We would store the reference of each segment in the metadata file of snapshot. Whenever one snapshot was deleted, we would execute GC, recheck all the reference of segments, and clean up any segment which is not used anymore. Different snapshots can reuse the same segment as long as it's not changed between snapshots.
 
 Before "backup" and "restore" involved, every volume and snapshot taken would be stored in a internal directory(hide from user). The only way for user to get access of the snapshot data is "backup" it to somewhere else. The "backup" process wouldn't clean up internal snapshots automatically. We may provide some mechanism to do it in the future(as a parameter of "volume snapshot-delete"), just in case user branched out and only want to keep the most recent copy.
 
 The "restore" action can either restore from internal snapshot or remote backed up ones. If it's the remote one, the snapshot would be copied to internal repo and restore from there. This may result in snapshot fork, and mgr won't solve it automatically. "volume snapshot-delete" would be needed to deal with it.
+
+# Metadata file
+
+The volume metadata file should contain following elements:  
+1. Volume UUID  
+2. The list of snapshots with time stamp taken for this volume.  
+    When a new snapshot is taken, this information would be used to determine which one is the last recently snapshot, which would be used as the base for the new snapshot.  
+3. The list of segments owned by this volume  
+    It's possible this information is already contained in directory structure.
+
+The snapshot metadata file should contain:  
+1. Snapshot UUID  
+2. The volume UUID snapshot was taken from.  
+3. The list of segments used by this snapshot.
+
+Segments would be aggregated based on volume.
 
 # API
 
@@ -89,8 +105,8 @@ Parameter:
 >Volume ID - UUID of volume
 
 Return:
->If success, then return:
-Snapshot ID - UUID of the newly created snapshot
+>If success, then return:  
+>Snapshot ID - UUID of the newly created snapshot
 
 ### volume snapshot-delete
 
@@ -110,7 +126,7 @@ Parameter:
 >Snapshot ID - UUID of snapshot  
 >Location type - directory or S3.  
 >Directory - only necessary when location is directory. Would refer to a local directory(can be NFS mounted).  
->S3: Bucket name, authorization key, expiration - Only necessary when location is S3.
+>S3: Bucket name, authorization key, expiration - Only necessary when location is S3. Default expiration would be as long as possible.
 
 Return:
 >Success or not.
