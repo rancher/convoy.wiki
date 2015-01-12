@@ -19,22 +19,6 @@ Before "backup" and "restore" involved, every volume and snapshot taken would be
 
 The "restore" action can either restore from internal snapshot or remote backed up ones. If it's the remote one, the snapshot would be copied to internal repo and restore from there. This may result in snapshot fork, and mgr won't solve it automatically. "volume snapshot-delete" would be needed to deal with it.
 
-# Metadata file
-
-The volume metadata file should contain following elements:  
-1. Volume UUID  
-2. The list of snapshots with time stamp taken for this volume.  
-    When a new snapshot is taken, this information would be used to determine which one is the last recently snapshot, which would be used as the base for the new snapshot.  
-3. The list of segments owned by this volume  
-    It's possible this information is already contained in directory structure.
-
-The snapshot metadata file should contain:  
-1. Snapshot UUID  
-2. The volume UUID snapshot was taken from.  
-3. The list of segments used by this snapshot.
-
-Segments would be aggregated based on volume.
-
 # API
 
 ### volume create
