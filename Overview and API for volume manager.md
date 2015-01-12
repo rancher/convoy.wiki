@@ -117,12 +117,12 @@ Return:
 
 ### volume snapshot-restore 
 
-This command would restore a certain snapshot to the volume. 
+This command would restore a certain snapshot to a volume. 
 
 Parameter: 
->Volume ID - UUID of original based volume
 >Snapshot ID - UUID of snapshot you want to restore from  
 >Location - The location(local directory or S3) of snapshot.  
+>New volume or not - Boolean. If set, would generate a new volume instead of overwriting the old one.
 
 Return:
 >Success or not.
@@ -158,8 +158,8 @@ Successfully backup the snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2 to /mnt/ba
 ```
 $ docker volume umount --volume FD00F374-5B7F-4843-993C-35D238D9CC60
 Successfully umount volume FD00F374-5B7F-4843-993C-35D238D9CC60
-$ docker volume restore --volume FD00F374-5B7F-4843-993C-35D238D9CC60 --snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2 -l /mnt/backup/vol1
-Successfully restore snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2 to volume FD00F374-5B7F-4843-993C-35D238D9CC60
+$ docker volume restore --snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2 -l /mnt/backup/vol1 --new
+Successfully restore snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2, generated new volume 1C914962-BEBF-474D-B07D-BE05B7300919 as result
 $ docker run -v 1C914962-BEBF-474D-B07D-BE05B7300919:/opt ubuntu /bin/bash
 ...
 ```
