@@ -13,7 +13,7 @@ The way we choose to approach for these features should be:
 1. Efficient. Thin-provision would be used. Take snapshot should be extremely quick. Also the storage should incur minimal overhead.  
 2. Reliable. Ensure crash-consistent data is available.  
 
-So the way we choose is to organize data in segments, say e.g. 2MB. We would store the reference of each segment in the metadata file of snapshot. Whenever one snapshot was deleted, we would execute GC, recheck all the reference of segments, and clean up any segment which is not used anymore. Different snapshots can reuse the same segment as long as it's not changed between snapshots.
+In secondary storage, the way we choose is to organize data in segments, say e.g. 2MB. We would store the reference of each segment in the metadata file of snapshot. Whenever one snapshot was deleted, we would execute GC, recheck all the reference of segments, and clean up any segment which is not used anymore. Different snapshots can reuse the same segment as long as it's not changed between snapshots.
 
 Before "backup" and "restore" involved, every volume and snapshot taken would be stored in a internal directory(hide from user). The only way for user to get access of the snapshot data is "backup" it to somewhere else. The "backup" process wouldn't clean up internal snapshots automatically. We may provide some mechanism to do it in the future(as a parameter of "volume snapshot-delete"), just in case user branched out and only want to keep the most recent copy.
 
@@ -115,14 +115,23 @@ Parameter:
 Return:
 >Success or not.
 
-### volume snapshot-restore 
+### volume backup-restore 
 
 This command would restore a certain snapshot to a volume. 
 
 Parameter: 
 >Snapshot ID - UUID of snapshot you want to restore from  
 >Location - The location(local directory or S3) of snapshot.  
->New volume or not - Boolean. If set, would generate a new volume instead of overwriting the old one.
+
+Return:
+>Success or not.
+
+### volume backup-delete
+
+This command would remove a backup from secondary storage. This can only apply to local snapshots.
+
+Parameter: 
+>Snapshot ID - UUID of the newly created snapshot
 
 Return:
 >Success or not.
