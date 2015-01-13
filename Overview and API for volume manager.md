@@ -4,10 +4,9 @@ Nowadays docker has been widely used, but there is still a part missing from doc
 
 There are several functions we want to have with volume manager:  
 1. Create volume. docker automatic created volume should be under management.  
-2. Ability to mount volume to a certain location, in order to be inspected by user or used by docker with -v.  
-3. Take volume snapshot. Snapshot would be incremental.  
-4. Restore volume snapshot to volume.  
-5. Backup volume snapshot to an secondary storage. The backup would be incremental snapshot rather than whole volume.
+2. Take volume snapshot. Snapshot would be incremental.  
+3. Restore volume snapshot to volume.  
+4. Backup volume snapshot to an secondary storage. The backup would be incremental snapshot rather than whole volume.
 
 The way we choose to approach for these features should be:  
 1. Efficient. Thin-provision would be used. Take snapshot should be extremely quick. Also the storage should incur minimal overhead.  
@@ -52,27 +51,6 @@ In fact this command would only increase the size upper limit of the volume.
 Parameter:
 >Volume ID - UUID of volume  
 >Size - long: volume size, can be postfix by "G"/"M"/"K"
-
-Return:
->Success or not.
-
-### volume mount
-
-This command would mount the specified volume to the specified filesystem location.
-
-Parameter:
->Volume ID - UUID of volume  
->Mount point - Filesystem location to be mounted.
-
-Return:
->Success or not.
-
-### volume umount
-
-This command would umount the volume from filesystem.
-
-Parameter:
->Volume ID - UUID of volume
 
 Return:
 >Success or not.
@@ -139,23 +117,7 @@ Return:
 ### Use case examples
 Notice the exact parameter here may be different from final version
 
-#### Use case 1 - create volume, attach using UUID
-```
-$ docker volume create -s 100G
-Successful created volume: FD00F374-5B7F-4843-993C-35D238D9CC60
-$ docker run -v FD00F374-5B7F-4843-993C-35D238D9CC60:/opt ubuntu /bin/bash
-```
-
-#### Use case 2 - create volume, attach using directory
-```
-$ docker volume create -s 100G
-Successfully created volume: FD00F374-5B7F-4843-993C-35D238D9CC60
-$ docker volume mount --uuid FD00F374-5B7F-4843-993C-35D238D9CC60 -m /var/run/product/vol1/
-Successfully mounted volume FD00F374-5B7F-4843-993C-35D238D9CC60 to /var/run/product/vol1
-$ docker run -v /var/run/product/vol1:/opt ubuntu /bin/bash
-```
-
-#### Use case 3 - take snapshot of volume, then back it up
+#### Use case 1 - take snapshot of volume, then back it up
 ```
 $ docker volume snapshot-take --volume FD00F374-5B7F-4843-993C-35D238D9CC60
 Successfully take snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2 for volume FD00F374-5B7F-4843-993C-35D238D9CC60
@@ -163,7 +125,7 @@ $ docker volume backup --snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2 -l /mnt/b
 Successfully backup the snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2 to /mnt/backup/vol1/
 ```
 
-#### Use case 4 - restore a backup of volume
+#### Use case 2 - restore a backup of volume
 ```
 $ docker volume umount --volume FD00F374-5B7F-4843-993C-35D238D9CC60
 Successfully umount volume FD00F374-5B7F-4843-993C-35D238D9CC60
