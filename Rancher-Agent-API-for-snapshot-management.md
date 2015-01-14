@@ -14,7 +14,7 @@ Here we describe the API for rancher-agent to communicate with cattle server.
 * Timestamp: Timestamp of the snapshot taken
 
 ####Action:
-##### TakeSnapshot: Take a snapshot for a certain VM's volume.
+##### CreateSnapshot: Take a snapshot for a certain VM's volume.
 * Instance ID
 * Mount point   
 Return: Snapshot UUID if success
