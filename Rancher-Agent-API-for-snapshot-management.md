@@ -19,7 +19,7 @@ Here we describe the API for rancher-agent to communicate with cattle server.
 * Mount point   
 Return: Snapshot UUID if success
 
-##### DeleteSnapshot: Delete a snapshot.
+##### RemoveSnapshot: Remove a snapshot.
 It would delete the snapshot in secondary storage.
 * Snapshot UUID
 Return: Success or not
