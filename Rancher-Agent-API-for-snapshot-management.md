@@ -34,3 +34,6 @@ It would restore a snapshot(in secondary storage) back to instance.
 * Instance ID
 * Mount point
 Return: A list of snapshot sorted by timestamp.
+
+### Lifecycle of snapshot
+
