@@ -37,3 +37,4 @@ Return: A list of snapshot sorted by timestamp.
 
 ### Lifecycle of snapshot
 
+![](https://cloud.githubusercontent.com/assets/3344618/5745487/6ab45906-9be6-11e4-8beb-cdb561d68ebb.png)
