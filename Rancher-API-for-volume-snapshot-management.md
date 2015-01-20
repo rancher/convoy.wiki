@@ -1,14 +1,22 @@
 ## Overview
 
-New rancher API would be needed for rancher to manage the snapshots created by end-user.
-
-Here we describe the API used by user to manage snapshots.
+New rancher API would be needed for rancher to manage volume and snapshot created by end-user.
 
 ## API
 
-###/snapshot
+### /volume
 
-####Fields:
+#### Fields:
+* created_time
+* size
+
+#### CreateVolume
+* (optional)Snapshot_ID: If specified, would be restored from the snapshot.
+* (optional)Size: If unspecified, the default volume size(100G) or snapshot size(if specified) would be used. 
+
+### /snapshot
+
+#### Fields:
 * Volume_ID
 * Description
 * State
@@ -17,7 +25,7 @@ Here we describe the API used by user to manage snapshots.
 
 ####Action:
 ##### CreateSnapshot: Take a snapshot for a certain VM's volume.
-* Volume_Id
+* Volume_ID
 * (option) Description
 
 Return: Snapshot object if success
