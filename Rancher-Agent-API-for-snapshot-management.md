@@ -21,7 +21,7 @@ Return: Snapshot UUID if success
 
 ##### RemoveSnapshot: Remove a snapshot.
 It would delete the snapshot in secondary storage.
-* Snapshot UUID
+* Snapshot UUID    
 Return: Success or not
 
 ##### RestoreSnapshot: Restore a snapshot.  
@@ -32,7 +32,7 @@ It would restore a snapshot(in secondary storage) back to instance.
 
 ##### ListSnapshots: List snapshots for a certain instance and mount point.
 * Instance ID
-* Mount point
+* Mount point  
 Return: A list of snapshot sorted by timestamp.
 
 ### Lifecycle of snapshot
