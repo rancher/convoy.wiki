@@ -7,7 +7,10 @@ New rancher API would be needed for rancher to manage volume and snapshot create
 ### /volume
 
 #### Fields:
+* state
 * created_time
+* mount_point
+* instance_id
 * size
 
 #### CreateVolume
