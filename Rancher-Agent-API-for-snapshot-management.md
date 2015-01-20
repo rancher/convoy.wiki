@@ -9,31 +9,33 @@ Here we describe the API for rancher-agent to communicate with cattle server.
 ###/snapshot
 
 ####Fields:
-* Instance ID
-* Mount point
-* Timestamp: Timestamp of the snapshot taken
+* Volume_ID
+* Description
+* State
+* Progress
+* Start_time("created")
 
 ####Action:
 ##### CreateSnapshot: Take a snapshot for a certain VM's volume.
-* Instance ID
-* Mount point   
-Return: Snapshot UUID if success
+* Volume_Id
+* (option) Description
+
+Return: Snapshot object if success
 
 ##### RemoveSnapshot: Remove a snapshot.
 It would delete the snapshot in secondary storage.
-* Snapshot UUID    
+* Snapshot_ID    
 Return: Success or not
 
 ##### RestoreSnapshot: Restore a snapshot.  
 It would restore a snapshot(in secondary storage) back to instance.
-* Snapshot UUID
+* Snapshot ID
 * Instance ID: Not required if restore to original instance.
 * Mount point: Not required if snapshot is original taken from this instance, in which case it would restore it to old mount point.
 
-##### ListSnapshots: List snapshots for a certain instance and mount point.
-* Instance ID
-* Mount point  
-Return: A list of snapshot sorted by timestamp.
+##### ListSnapshots: List snapshots for a volume
+* Volume_ID  
+Return: A list of snapshot object sorted by initial imestamp.
 
 ### Lifecycle of snapshot
 
