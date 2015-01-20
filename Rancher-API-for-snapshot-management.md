@@ -1,6 +1,6 @@
 ## Overview
 
-New rancher-agent API would be needed for rancher to manage the snapshots created by end-user.
+New rancher API would be needed for rancher to manage the snapshots created by end-user.
 
 Here we describe the API used by user to manage snapshots.
 
