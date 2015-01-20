@@ -2,7 +2,7 @@
 
 New rancher-agent API would be needed for rancher to manage the snapshots created by end-user.
 
-Here we describe the API for rancher-agent to communicate with cattle server.
+Here we describe the API used by user to manage snapshots.
 
 ## API
 
