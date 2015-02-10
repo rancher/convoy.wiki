@@ -139,37 +139,29 @@ Return:
 ### Use case examples
 Notice the exact parameter here may be different from final version
 
-#### Use case 1 - create volume, attach using UUID
+#### Use case 1 - create volume, attach using directory
 ```
-$ docker volume create -s 100G
-Successful created volume: FD00F374-5B7F-4843-993C-35D238D9CC60
-$ docker run -v FD00F374-5B7F-4843-993C-35D238D9CC60:/opt ubuntu /bin/bash
-```
-
-#### Use case 2 - create volume, attach using directory
-```
-$ docker volume create -s 100G
+$ vmr create -s 100G
 Successfully created volume: FD00F374-5B7F-4843-993C-35D238D9CC60
-$ docker volume mount --uuid FD00F374-5B7F-4843-993C-35D238D9CC60 -m /var/run/product/vol1/
+$ vmr mount --uuid FD00F374-5B7F-4843-993C-35D238D9CC60 -m /var/run/product/vol1/
 Successfully mounted volume FD00F374-5B7F-4843-993C-35D238D9CC60 to /var/run/product/vol1
 $ docker run -v /var/run/product/vol1:/opt ubuntu /bin/bash
 ```
 
-#### Use case 3 - take snapshot of volume, then back it up
+#### Use case 2 - take snapshot of volume, then back it up
 ```
-$ docker volume snapshot-take --volume FD00F374-5B7F-4843-993C-35D238D9CC60
+$ vmr snapshot-take --volume FD00F374-5B7F-4843-993C-35D238D9CC60
 Successfully take snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2 for volume FD00F374-5B7F-4843-993C-35D238D9CC60
-$ docker volume backup --snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2 -l /mnt/backup/vol1/
+$ vmr backup --snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2 -l /mnt/backup/vol1/
 Successfully backup the snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2 to /mnt/backup/vol1/
 ```
 
-#### Use case 4 - restore a backup of volume
+#### Use case 3 - restore a backup of volume
 ```
-$ docker volume umount --volume FD00F374-5B7F-4843-993C-35D238D9CC60
+$ vmr umount --volume FD00F374-5B7F-4843-993C-35D238D9CC60
 Successfully umount volume FD00F374-5B7F-4843-993C-35D238D9CC60
-$ docker volume restore --snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2 -l /mnt/backup/vol1 --new
+$ vmr restore --snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2 -l /mnt/backup/vol1 --new
 Successfully restore snapshot 5AE476EA-A521-4CFF-84B7-B077144E43B2, generated new volume 1C914962-BEBF-474D-B07D-BE05B7300919 as result
-$ docker run -v 1C914962-BEBF-474D-B07D-BE05B7300919:/opt ubuntu /bin/bash
 ...
 ```
     
