@@ -1,25 +1,23 @@
-[WARNING: OLD VERSION, NEED UPDATE]
+**[OBSOLETE, NEED UPDATE]**
 
 # Overview
 
-Nowadays docker has been widely used, but there is still a part missing from docker - there is no way to take volume snapshot. There are plenty of workaround/hack floating around, but there is no reliable and consistent way to do it. And mostly of these workaround are deal with the problem using scripts, and there is no automatic way to backup the snapshot and restore also. Here we want to provide a general solution to the problem, by introducing volume manager for docker.
+Nowadays docker has been widely used, but there is still a part missing from docker - there is no way to take volume snapshot. There are plenty of workaround/hack floating around, but there is no reliable and consistent way to do it. And mostly of these workaround are deal with the problem using scripts, and there is no automatic way to backup the snapshot and restore also. Here we want to provide a general solution to the problem, by introducing volume manager(volmgr).
 
 There are several functions we want to have with volume manager:  
-1. Create volume. docker automatic created volume should be under management.  
-2. Ability to mount volume to a certain location, in order to be inspected by user or used by docker with -v.  
-3. Take volume snapshot. Snapshot would be incremental.  
-4. Restore volume snapshot to volume.  
-5. Backup volume snapshot to an secondary storage. The backup would be incremental snapshot rather than whole volume.
+1. Create volume. volmgr created volume.
+2. Ability to mount volume to a certain location, in order to be used by user or docker(through host bind mount)
+3. Take snapshot. 
+4. Backup snapshot. Snapshot would be composed of "blocks", which would be reused for the same volume. Thus snapshot would be incremental. The blocks would be stored in block store.
+4. Restore volume snapshot to volume. The volume can be current volume or newly created volume, managed by volmgr.
 
 The way we choose to approach for these features should be:  
 1. Efficient. Thin-provision would be used. Take snapshot should be extremely quick. Also the storage should incur minimal overhead.  
 2. Reliable. Ensure crash-consistent data is available.  
 
-In secondary storage, the way we choose is to organize data in segments, say e.g. 2MB. We would store the reference of each segment in the metadata file of snapshot. Whenever one snapshot was deleted, we would execute GC, recheck all the reference of segments, and clean up any segment which is not used anymore. Different snapshots can reuse the same segment as long as it's not changed between snapshots.
+We introduced the concept of "block store" for snapshot management. The block is a fix sized(e.g. 2MB) raw file, which is directly got from device file. We would store the reference of each block in the metadata file of snapshot. Whenever one snapshot was deleted, we would execute GC, recheck all the reference of blocks, and clean up any block which is not used anymore. Different snapshots can reuse the same block as long as it's not changed between snapshots, within the same volume.
 
-Before "backup" and "restore" involved, every volume and snapshot taken would be stored in a internal directory(hide from user). The only way for user to get access of the snapshot data is "backup" it to somewhere else. The "backup" process wouldn't clean up internal snapshots automatically. We may provide some mechanism to do it in the future(as a parameter of "volume snapshot-delete"), just in case user branched out and only want to keep the most recent copy.
-
-The "restore" action can either restore from internal snapshot or remote backed up ones. If it's the remote one, the snapshot would be copied to internal repo and restore from there. This may result in snapshot fork, and mgr won't solve it automatically. "volume snapshot-delete" would be needed to deal with it.
+Before "backup" and "restore" involved, every volume and snapshot taken would be internal(e.g. snapshot of device mapper). The only way for user to get access of the snapshot data is "backup" it to somewhere else. The "backup" process wouldn't clean up internal snapshots automatically. We may provide some mechanism to do it in the future(as a parameter of "volume snapshot-delete"), just in case user branched out and only want to keep the most recent copy.
 
 # API
 
